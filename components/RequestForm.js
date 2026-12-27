@@ -1,0 +1,172 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+
+export default function RequestForm() {
+  const router = useRouter();
+  const [form, setForm] = useState({
+    patient_name: "",
+    blood_group: "",
+    units: 1,
+    city: "",
+    hospital: "",
+    urgency: "normal",
+  });
+  const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState("");
+
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  function validate() {
+    const newErrors = {};
+    if (form.patient_name.trim().length < 3) {
+      newErrors.patient_name = "Name must be at least 3 characters";
+    }
+    if (!form.blood_group) {
+      newErrors.blood_group = "Please select a blood group";
+    }
+    if (Number(form.units) < 1 || Number(form.units) > 10) {
+      newErrors.units = "Units must be between 1 and 10";
+    }
+    if (!form.city.trim()) {
+      newErrors.city = "City is required";
+    }
+    return newErrors;
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const newErrors = validate();
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
+
+    setSubmitting(true);
+    setServerError("");
+    try {
+      const res = await fetch("/api/requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not save request");
+      router.push("/requests");
+    } catch (err) {
+      setServerError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const inputStyle =
+    "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-red-600";
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-white p-6 shadow">
+      <div>
+        <label className="font-medium">Patient name *</label>
+        <input
+          name="patient_name"
+          value={form.patient_name}
+          onChange={handleChange}
+          className={inputStyle}
+        />
+        {errors.patient_name && (
+          <p className="mt-1 text-sm text-red-600">{errors.patient_name}</p>
+        )}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="font-medium">Blood group *</label>
+          <select
+            name="blood_group"
+            value={form.blood_group}
+            onChange={handleChange}
+            className={inputStyle}
+          >
+            <option value="">Select</option>
+            {bloodGroups.map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </select>
+          {errors.blood_group && (
+            <p className="mt-1 text-sm text-red-600">{errors.blood_group}</p>
+          )}
+        </div>
+
+        <div>
+          <label className="font-medium">Units needed *</label>
+          <input
+            type="number"
+            name="units"
+            value={form.units}
+            onChange={handleChange}
+            className={inputStyle}
+          />
+          {errors.units && (
+            <p className="mt-1 text-sm text-red-600">{errors.units}</p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="font-medium">City *</label>
+          <input
+            name="city"
+            value={form.city}
+            onChange={handleChange}
+            className={inputStyle}
+          />
+          {errors.city && (
+            <p className="mt-1 text-sm text-red-600">{errors.city}</p>
+          )}
+        </div>
+
+        <div>
+          <label className="font-medium">Hospital</label>
+          <input
+            name="hospital"
+            value={form.hospital}
+            onChange={handleChange}
+            className={inputStyle}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label className="font-medium">Urgency</label>
+        <select
+          name="urgency"
+          value={form.urgency}
+          onChange={handleChange}
+          className={inputStyle}
+        >
+          <option value="normal">Normal</option>
+          <option value="urgent">Urgent</option>
+        </select>
+      </div>
+
+      {serverError && (
+        <p className="rounded-lg bg-red-50 p-3 text-red-700">{serverError}</p>
+      )}
+
+      <button
+        type="submit"
+        disabled={submitting}
+        className="w-full rounded-lg bg-red-600 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+      >
+        {submitting ? "Saving..." : "Post Request"}
+      </button>
+    </form>
+  );
+}
