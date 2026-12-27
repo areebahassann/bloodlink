@@ -15,6 +15,7 @@ export default function AuthForm({ mode }) {
     password: "",
     city: "",
     blood_group: "",
+        phone: "",
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -37,6 +38,9 @@ export default function AuthForm({ mode }) {
     }
     if (isRegister && !form.city.trim()) {
       newErrors.city = "City is required";
+    }
+        if (isRegister && form.phone && !/^[0-9+\-\s]{10,15}$/.test(form.phone)) {
+      newErrors.phone = "Enter a valid phone number";
     }
     return newErrors;
   }
@@ -140,7 +144,21 @@ export default function AuthForm({ mode }) {
           </div>
         </div>
       )}
-
+      {isRegister && (
+        <div>
+          <label className="font-medium">Phone (optional)</label>
+          <input
+            name="phone"
+            value={form.phone}
+            onChange={handleChange}
+            placeholder="03xx xxxxxxx"
+            className={inputStyle}
+          />
+          {errors.phone && (
+            <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
+          )}
+        </div>
+      )}
       {serverError && (
         <p className="rounded-lg bg-red-50 p-3 text-red-700">{serverError}</p>
       )}

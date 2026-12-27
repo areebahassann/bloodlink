@@ -48,6 +48,13 @@ export default function RequestCard({ request, user, onDeleted }) {
         <span className="capitalize">Status: {request.status}</span>
       </div>
 
+      <Link
+        href={`/requests/${request.id}`}
+        className="mt-3 inline-block text-sm font-semibold text-red-600 hover:underline"
+      >
+        View details →
+      </Link>
+
       {canManage && (
         <div className="mt-4 flex gap-2 border-t pt-3 text-sm">
           <Link

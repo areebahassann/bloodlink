@@ -4,8 +4,7 @@ import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { createToken } from "@/lib/auth";
 
 export async function POST(request) {
-  const { name, email, password, city, blood_group } = await request.json();
-
+  const { name, email, password, city, blood_group, phone } = await request.json();
   if (!name || !email || !password || password.length < 6) {
     return NextResponse.json(
       { error: "Name, email and a password of at least 6 characters are required" },
@@ -32,8 +31,8 @@ export async function POST(request) {
 
   const { data: user, error } = await supabaseAdmin
     .from("users")
-    .insert([{ name, email: cleanEmail, password_hash, city, blood_group }])
-    .select("id, name, role")
+    .insert([{ name, email: cleanEmail, password_hash, city, blood_group, phone }])
+        .select("id, name, role")
     .single();
 
   if (error) {
