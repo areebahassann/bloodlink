@@ -1,4 +1,5 @@
 import PageHeader from "@/components/PageHeader";
+import RequestList from "@/components/RequestList";
 
 export default function RequestsPage() {
   return (
@@ -8,7 +9,7 @@ export default function RequestsPage() {
         subtitle="See who needs blood right now, or post a new request."
       />
       <div className="mx-auto max-w-6xl px-4 py-8">
-        <p>Donors list will come here.</p>
+        <RequestList />
       </div>
     </div>
   );
