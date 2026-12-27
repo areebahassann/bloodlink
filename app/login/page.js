@@ -1,7 +1,12 @@
+import { redirect } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
 import AuthForm from "@/components/AuthForm";
+import { getSession } from "@/lib/auth";
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const session = await getSession();
+  if (session) redirect("/");
+
   return (
     <div>
       <PageHeader title="Login" subtitle="Welcome back. Login to your account." />
