@@ -1,4 +1,5 @@
 import PageHeader from "@/components/PageHeader";
+import AuthForm from "@/components/AuthForm";
 
 export default function RegisterPage() {
   return (
@@ -7,8 +8,8 @@ export default function RegisterPage() {
         title="Create Account"
         subtitle="Join BloodLink as a donor or as someone who needs blood."
       />
-      <div className="mx-auto max-w-6xl px-4 py-8">
-        <p>Donors list will come here.</p>
+      <div className="mx-auto max-w-md px-4 py-8">
+        <AuthForm mode="register" />
       </div>
     </div>
   );
