@@ -3,10 +3,14 @@
 import { useEffect, useState } from "react";
 import RequestCard from "./RequestCard";
 
+const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+
 export default function RequestList() {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [group, setGroup] = useState("");
 
   useEffect(() => {
     async function loadRequests() {
@@ -24,6 +28,16 @@ export default function RequestList() {
     loadRequests();
   }, []);
 
+  const filtered = requests.filter((r) => {
+    const text = search.toLowerCase();
+    const matchesSearch =
+      r.city.toLowerCase().includes(text) ||
+      r.patient_name.toLowerCase().includes(text) ||
+      (r.hospital || "").toLowerCase().includes(text);
+    const matchesGroup = group === "" || r.blood_group === group;
+    return matchesSearch && matchesGroup;
+  });
+
   if (loading) {
     return <p className="py-8 text-center text-gray-500">Loading requests...</p>;
   }
@@ -36,15 +50,39 @@ export default function RequestList() {
     );
   }
 
-  if (requests.length === 0) {
-    return <p className="py-8 text-center text-gray-500">No requests yet.</p>;
-  }
-
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {requests.map((request) => (
-        <RequestCard key={request.id} request={request} />
-      ))}
+    <div>
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row">
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search by city, hospital or patient name"
+          className="flex-1 rounded-lg border px-4 py-2 outline-none focus:border-red-600"
+        />
+        <select
+          value={group}
+          onChange={(e) => setGroup(e.target.value)}
+          className="rounded-lg border px-4 py-2 outline-none focus:border-red-600"
+        >
+          <option value="">All blood groups</option>
+          {bloodGroups.map((g) => (
+            <option key={g} value={g}>
+              {g}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="py-8 text-center text-gray-500">No requests found.</p>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((request) => (
+            <RequestCard key={request.id} request={request} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
