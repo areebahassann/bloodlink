@@ -1,5 +1,22 @@
-export default function RequestCard({ request }) {
+import Link from "next/link";
+
+export default function RequestCard({ request, user, onDeleted }) {
   const isUrgent = request.urgency === "urgent";
+  const canManage =
+    user &&
+    (user.role === "admin" ||
+      user.role === "worker" ||
+      request.requester_id === user.id);
+
+  async function handleDelete() {
+    if (!confirm("Delete this request?")) return;
+    const res = await fetch(`/api/requests/${request.id}`, { method: "DELETE" });
+    if (res.ok) {
+      onDeleted(request.id);
+    } else {
+      alert("Could not delete this request");
+    }
+  }
 
   return (
     <div className="rounded-xl border bg-white p-5 shadow-sm">
@@ -24,9 +41,29 @@ export default function RequestCard({ request }) {
         )}
       </div>
 
-      <p className="mt-3 text-xs text-gray-400">
-        Posted on {new Date(request.created_at).toLocaleDateString("en-GB")}
-      </p>
+      <div className="mt-3 flex items-center justify-between text-xs text-gray-400">
+        <span>
+          Posted on {new Date(request.created_at).toLocaleDateString("en-GB")}
+        </span>
+        <span className="capitalize">Status: {request.status}</span>
+      </div>
+
+      {canManage && (
+        <div className="mt-4 flex gap-2 border-t pt-3 text-sm">
+          <Link
+            href={`/requests/${request.id}/edit`}
+            className="rounded border border-red-600 px-3 py-1 font-semibold text-red-600 hover:bg-red-50"
+          >
+            Edit
+          </Link>
+          <button
+            onClick={handleDelete}
+            className="rounded bg-red-600 px-3 py-1 font-semibold text-white hover:bg-red-700"
+          >
+            Delete
+          </button>
+        </div>
+      )}
     </div>
   );
 }

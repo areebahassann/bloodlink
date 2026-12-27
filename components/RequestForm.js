@@ -5,15 +5,16 @@ import { useRouter } from "next/navigation";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
-export default function RequestForm() {
+export default function RequestForm({ existing, canSetStatus }) {
   const router = useRouter();
   const [form, setForm] = useState({
-    patient_name: "",
-    blood_group: "",
-    units: 1,
-    city: "",
-    hospital: "",
-    urgency: "normal",
+    patient_name: existing?.patient_name ?? "",
+    blood_group: existing?.blood_group ?? "",
+    units: existing?.units ?? 1,
+    city: existing?.city ?? "",
+    hospital: existing?.hospital ?? "",
+    urgency: existing?.urgency ?? "normal",
+    status: existing?.status ?? "open",
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -49,14 +50,16 @@ export default function RequestForm() {
     setSubmitting(true);
     setServerError("");
     try {
-      const res = await fetch("/api/requests", {
-        method: "POST",
+      const url = existing ? `/api/requests/${existing.id}` : "/api/requests";
+      const res = await fetch(url, {
+        method: existing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not save request");
       router.push("/requests");
+      router.refresh();
     } catch (err) {
       setServerError(err.message);
     } finally {
@@ -143,17 +146,35 @@ export default function RequestForm() {
         </div>
       </div>
 
-      <div>
-        <label className="font-medium">Urgency</label>
-        <select
-          name="urgency"
-          value={form.urgency}
-          onChange={handleChange}
-          className={inputStyle}
-        >
-          <option value="normal">Normal</option>
-          <option value="urgent">Urgent</option>
-        </select>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="font-medium">Urgency</label>
+          <select
+            name="urgency"
+            value={form.urgency}
+            onChange={handleChange}
+            className={inputStyle}
+          >
+            <option value="normal">Normal</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
+
+        {canSetStatus && (
+          <div>
+            <label className="font-medium">Status</label>
+            <select
+              name="status"
+              value={form.status}
+              onChange={handleChange}
+              className={inputStyle}
+            >
+              <option value="open">Open</option>
+              <option value="verified">Verified</option>
+              <option value="fulfilled">Fulfilled</option>
+            </select>
+          </div>
+        )}
       </div>
 
       {serverError && (
@@ -165,7 +186,7 @@ export default function RequestForm() {
         disabled={submitting}
         className="w-full rounded-lg bg-red-600 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-60"
       >
-        {submitting ? "Saving..." : "Post Request"}
+        {submitting ? "Saving..." : existing ? "Save Changes" : "Post Request"}
       </button>
     </form>
   );

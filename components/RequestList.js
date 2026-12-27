@@ -11,6 +11,7 @@ export default function RequestList() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [group, setGroup] = useState("");
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     async function loadRequests() {
@@ -19,6 +20,10 @@ export default function RequestList() {
         if (!res.ok) throw new Error("Could not load requests");
         const data = await res.json();
         setRequests(data);
+
+        const meRes = await fetch("/api/auth/me");
+        const me = await meRes.json();
+        setUser(me.user);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -27,6 +32,10 @@ export default function RequestList() {
     }
     loadRequests();
   }, []);
+
+  function handleDeleted(id) {
+    setRequests(requests.filter((r) => r.id !== id));
+  }
 
   const filtered = requests.filter((r) => {
     const text = search.toLowerCase();
@@ -79,7 +88,12 @@ export default function RequestList() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((request) => (
-            <RequestCard key={request.id} request={request} />
+            <RequestCard
+              key={request.id}
+              request={request}
+              user={user}
+              onDeleted={handleDeleted}
+            />
           ))}
         </div>
       )}

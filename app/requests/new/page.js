@@ -1,7 +1,10 @@
 import PageHeader from "@/components/PageHeader";
 import RequestForm from "@/components/RequestForm";
+import { requireRole } from "@/lib/auth";
 
-export default function NewRequestPage() {
+export default async function NewRequestPage() {
+  await requireRole(["user", "worker", "admin"]);
+
   return (
     <div>
       <PageHeader

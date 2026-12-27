@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
+import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { getSession } from "@/lib/auth";
 
 export async function GET() {
   const { data, error } = await supabase
@@ -15,6 +17,11 @@ export async function GET() {
 }
 
 export async function POST(request) {
+  const session = await getSession();
+  if (!session) {
+    return NextResponse.json({ error: "Please login first" }, { status: 401 });
+  }
+
   const body = await request.json();
   const { patient_name, blood_group, units, city, hospital, urgency } = body;
 
@@ -25,7 +32,7 @@ export async function POST(request) {
     );
   }
 
-  const { data, error } = await supabase
+  const { data, error } = await supabaseAdmin
     .from("blood_requests")
     .insert([
       {
@@ -35,6 +42,7 @@ export async function POST(request) {
         city,
         hospital,
         urgency,
+        requester_id: session.id,
       },
     ])
     .select()
