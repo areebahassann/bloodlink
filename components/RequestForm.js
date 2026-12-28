@@ -68,7 +68,7 @@ export default function RequestForm({ existing, canSetStatus }) {
   }
 
   const inputStyle =
-    "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-red-600";
+    "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-brand-600";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-white p-6 shadow">
@@ -81,7 +81,7 @@ export default function RequestForm({ existing, canSetStatus }) {
           className={inputStyle}
         />
         {errors.patient_name && (
-          <p className="mt-1 text-sm text-red-600">{errors.patient_name}</p>
+          <p className="mt-1 text-sm text-brand-600">{errors.patient_name}</p>
         )}
       </div>
 
@@ -102,7 +102,7 @@ export default function RequestForm({ existing, canSetStatus }) {
             ))}
           </select>
           {errors.blood_group && (
-            <p className="mt-1 text-sm text-red-600">{errors.blood_group}</p>
+            <p className="mt-1 text-sm text-brand-600">{errors.blood_group}</p>
           )}
         </div>
 
@@ -116,7 +116,7 @@ export default function RequestForm({ existing, canSetStatus }) {
             className={inputStyle}
           />
           {errors.units && (
-            <p className="mt-1 text-sm text-red-600">{errors.units}</p>
+            <p className="mt-1 text-sm text-brand-600">{errors.units}</p>
           )}
         </div>
       </div>
@@ -131,7 +131,7 @@ export default function RequestForm({ existing, canSetStatus }) {
             className={inputStyle}
           />
           {errors.city && (
-            <p className="mt-1 text-sm text-red-600">{errors.city}</p>
+            <p className="mt-1 text-sm text-brand-600">{errors.city}</p>
           )}
         </div>
 
@@ -178,13 +178,13 @@ export default function RequestForm({ existing, canSetStatus }) {
       </div>
 
       {serverError && (
-        <p className="rounded-lg bg-red-50 p-3 text-red-700">{serverError}</p>
+        <p className="rounded-lg bg-brand-50 p-3 text-brand-700">{serverError}</p>
       )}
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-lg bg-red-600 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+        className="w-full rounded-lg bg-brand-600 py-3 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
       >
         {submitting ? "Saving..." : existing ? "Save Changes" : "Post Request"}
       </button>

@@ -25,11 +25,11 @@ export default async function RequestDetailPage({ params }) {
       <div className="mx-auto max-w-2xl px-4 py-8">
         <div className="rounded-xl bg-white p-6 shadow">
           <div className="flex items-center justify-between">
-            <span className="rounded-lg bg-red-600 px-4 py-2 text-2xl font-bold text-white">
+            <span className="rounded-lg bg-brand-600 px-4 py-2 text-2xl font-bold text-white">
               {request.blood_group}
             </span>
             {isUrgent && (
-              <span className="rounded-full bg-red-100 px-3 py-1 font-semibold text-red-700">
+              <span className="rounded-full bg-brand-100 px-3 py-1 font-semibold text-brand-700">
                 Urgent
               </span>
             )}
@@ -63,7 +63,7 @@ export default async function RequestDetailPage({ params }) {
 
         <Link
           href="/requests"
-          className="mt-6 inline-block font-semibold text-red-600 hover:underline"
+          className="mt-6 inline-block font-semibold text-brand-600 hover:underline"
         >
           ← Back to requests
         </Link>

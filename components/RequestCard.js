@@ -27,7 +27,7 @@ export default function RequestCard({ request, user, onDeleted }) {
             {request.hospital}, {request.city}
           </p>
         </div>
-        <span className="rounded-lg bg-red-600 px-3 py-1 text-lg font-bold text-white">
+        <span className="rounded-lg bg-brand-600 px-3 py-1 text-lg font-bold text-white">
           {request.blood_group}
         </span>
       </div>
@@ -35,7 +35,7 @@ export default function RequestCard({ request, user, onDeleted }) {
       <div className="mt-4 flex items-center justify-between text-sm">
         <span>{request.units} unit(s) needed</span>
         {isUrgent && (
-          <span className="rounded-full bg-red-100 px-3 py-1 font-semibold text-red-700">
+          <span className="rounded-full bg-brand-100 px-3 py-1 font-semibold text-brand-700">
             Urgent
           </span>
         )}
@@ -50,7 +50,7 @@ export default function RequestCard({ request, user, onDeleted }) {
 
       <Link
         href={`/requests/${request.id}`}
-        className="mt-3 inline-block text-sm font-semibold text-red-600 hover:underline"
+        className="mt-3 inline-block text-sm font-semibold text-brand-600 hover:underline"
       >
         View details →
       </Link>
@@ -59,13 +59,13 @@ export default function RequestCard({ request, user, onDeleted }) {
         <div className="mt-4 flex gap-2 border-t pt-3 text-sm">
           <Link
             href={`/requests/${request.id}/edit`}
-            className="rounded border border-red-600 px-3 py-1 font-semibold text-red-600 hover:bg-red-50"
+            className="rounded border border-brand-600 px-3 py-1 font-semibold text-brand-600 hover:bg-brand-50"
           >
             Edit
           </Link>
           <button
             onClick={handleDelete}
-            className="rounded bg-red-600 px-3 py-1 font-semibold text-white hover:bg-red-700"
+            className="rounded bg-brand-600 px-3 py-1 font-semibold text-white hover:bg-brand-700"
           >
             Delete
           </button>

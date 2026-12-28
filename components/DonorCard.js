@@ -8,7 +8,7 @@ export default function DonorCard({ donor, loggedIn }) {
           <h3 className="text-lg font-semibold">{donor.name}</h3>
           <p className="text-sm text-gray-500">{donor.city}</p>
         </div>
-        <span className="rounded-lg bg-red-600 px-3 py-1 text-lg font-bold text-white">
+        <span className="rounded-lg bg-brand-600 px-3 py-1 text-lg font-bold text-white">
           {donor.blood_group}
         </span>
       </div>
@@ -27,11 +27,11 @@ export default function DonorCard({ donor, loggedIn }) {
 
       <div className="mt-4 border-t pt-3 text-sm">
         {!loggedIn ? (
-          <Link href="/login" className="font-semibold text-red-600 hover:underline">
+          <Link href="/login" className="font-semibold text-brand-600 hover:underline">
             Login to see contact
           </Link>
         ) : donor.phone ? (
-          <a href={`tel:${donor.phone}`} className="font-semibold text-red-600 hover:underline">
+          <a href={`tel:${donor.phone}`} className="font-semibold text-brand-600 hover:underline">
             Call: {donor.phone}
           </a>
         ) : (

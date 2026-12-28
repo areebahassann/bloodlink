@@ -53,7 +53,7 @@ export default function RequestList() {
 
   if (error) {
     return (
-      <p className="rounded-lg bg-red-50 p-4 text-center text-red-700">
+      <p className="rounded-lg bg-brand-50 p-4 text-center text-brand-700">
         Something went wrong: {error}
       </p>
     );
@@ -67,12 +67,12 @@ export default function RequestList() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by city, hospital or patient name"
-          className="flex-1 rounded-lg border px-4 py-2 outline-none focus:border-red-600"
+          className="flex-1 rounded-lg border px-4 py-2 outline-none focus:border-brand-600"
         />
         <select
           value={group}
           onChange={(e) => setGroup(e.target.value)}
-          className="rounded-lg border px-4 py-2 outline-none focus:border-red-600"
+          className="rounded-lg border px-4 py-2 outline-none focus:border-brand-600"
         >
           <option value="">All blood groups</option>
           {bloodGroups.map((g) => (

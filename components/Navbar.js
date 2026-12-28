@@ -13,7 +13,7 @@ export default async function Navbar() {
   const dashboard = session ? dashboardLinks[session.role] : null;
 
   return (
-    <nav className="bg-red-600 text-white">
+    <nav className="bg-brand-600 text-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link href="/" className="text-xl font-bold">
           BloodLink
@@ -33,7 +33,7 @@ export default async function Navbar() {
               <Link href="/login">Login</Link>
               <Link
                 href="/register"
-                className="rounded bg-white px-3 py-1 font-semibold text-red-600"
+                className="rounded bg-white px-3 py-1 font-semibold text-brand-600"
               >
                 Register
               </Link>

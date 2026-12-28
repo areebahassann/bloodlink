@@ -13,10 +13,10 @@ export default function Home() {
   return (
     <div className="bg-white text-gray-900">
       {/* Hero */}
-      <section className="bg-gradient-to-b from-red-50 to-white py-20">
+      <section className="bg-gradient-to-b from-brand-50 to-white py-20">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <h1 className="text-4xl font-extrabold md:text-6xl">
-            Find a blood donor <span className="text-red-600">in minutes</span>
+            Find a blood donor <span className="text-brand-600">in minutes</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
             BloodLink connects people who need blood with donors near them.
@@ -25,13 +25,13 @@ export default function Home() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/donors"
-              className="rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700"
+              className="rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white hover:bg-brand-700"
             >
               Find a Donor
             </Link>
             <Link
               href="/requests"
-              className="rounded-lg border border-red-600 px-6 py-3 font-semibold text-red-600 hover:bg-red-50"
+              className="rounded-lg border border-brand-600 px-6 py-3 font-semibold text-brand-600 hover:bg-brand-50"
             >
               Request Blood
             </Link>
@@ -49,13 +49,12 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section className="bg-gray-50 py-12">
-        <div className="mx-auto max-w-6xl px-4">
+<section className="bg-cream py-12">        <div className="mx-auto max-w-6xl px-4">
           <h2 className="mb-8 text-center text-3xl font-bold">How it works</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {steps.map((step, index) => (
               <div key={step.title} className="rounded-xl bg-white p-6 shadow">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-600 font-bold text-white">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 font-bold text-white">
                   {index + 1}
                 </div>
                 <h3 className="text-xl font-semibold">{step.title}</h3>
@@ -74,7 +73,7 @@ export default function Home() {
             <Link
               key={group}
               href={`/donors?group=${encodeURIComponent(group)}`}
-              className="rounded-xl border-2 border-red-200 py-6 text-center text-2xl font-bold text-red-600 hover:bg-red-600 hover:text-white"
+              className="rounded-xl border-2 border-brand-200 py-6 text-center text-2xl font-bold text-brand-600 hover:bg-brand-600 hover:text-white"
             >
               {group}
             </Link>
@@ -83,13 +82,12 @@ export default function Home() {
       </section>
 
       {/* Call to action */}
-      <section className="bg-red-600 py-12 text-center text-white">
+      <section className="bg-brand-600 py-12 text-center text-white">
         <h2 className="text-3xl font-bold">Ready to save a life?</h2>
         <p className="mt-2">Become a donor today. It takes less than a minute.</p>
         <Link
           href="/register"
-          className="mt-6 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-red-600 hover:bg-red-50"
-        >
+className="mt-6 inline-block rounded-lg bg-accent px-6 py-3 font-semibold text-brand-900 hover:brightness-110"        >
           Register as a Donor
         </Link>
       </section>

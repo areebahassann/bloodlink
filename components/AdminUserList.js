@@ -52,10 +52,10 @@ export default function AdminUserList({ initialUsers, currentUserId }) {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder="Search users by name or email"
-        className="mb-4 w-full rounded-lg border px-4 py-2 outline-none focus:border-red-600"
+        className="mb-4 w-full rounded-lg border px-4 py-2 outline-none focus:border-brand-600"
       />
 
-      {error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-red-700">{error}</p>}
+      {error && <p className="mb-4 rounded-lg bg-brand-50 p-3 text-brand-700">{error}</p>}
 
       <div className="overflow-x-auto rounded-xl border bg-white shadow-sm">
         <table className="w-full text-left text-sm">
@@ -98,7 +98,7 @@ export default function AdminUserList({ initialUsers, currentUserId }) {
                     {!isMe && (
                       <button
                         onClick={() => deleteUser(u.id)}
-                        className="rounded bg-red-600 px-3 py-1 font-semibold text-white hover:bg-red-700"
+                        className="rounded bg-brand-600 px-3 py-1 font-semibold text-white hover:bg-brand-700"
                       >
                         Delete
                       </button>

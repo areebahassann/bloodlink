@@ -34,7 +34,7 @@ export default async function DashboardPage() {
             <h2 className="text-xl font-bold">My Requests</h2>
             <Link
               href="/requests/new"
-              className="rounded-lg bg-red-600 px-5 py-2 font-semibold text-white hover:bg-red-700"
+              className="rounded-lg bg-brand-600 px-5 py-2 font-semibold text-white hover:bg-brand-700"
             >
               + Post a Request
             </Link>

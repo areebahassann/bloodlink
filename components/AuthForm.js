@@ -71,7 +71,7 @@ export default function AuthForm({ mode }) {
   }
 
   const inputStyle =
-    "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-red-600";
+    "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-brand-600";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-white p-6 shadow">
@@ -84,7 +84,7 @@ export default function AuthForm({ mode }) {
             onChange={handleChange}
             className={inputStyle}
           />
-          {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
+          {errors.name && <p className="mt-1 text-sm text-brand-600">{errors.name}</p>}
         </div>
       )}
 
@@ -97,7 +97,7 @@ export default function AuthForm({ mode }) {
           onChange={handleChange}
           className={inputStyle}
         />
-        {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+        {errors.email && <p className="mt-1 text-sm text-brand-600">{errors.email}</p>}
       </div>
 
       <div>
@@ -110,7 +110,7 @@ export default function AuthForm({ mode }) {
           className={inputStyle}
         />
         {errors.password && (
-          <p className="mt-1 text-sm text-red-600">{errors.password}</p>
+          <p className="mt-1 text-sm text-brand-600">{errors.password}</p>
         )}
       </div>
 
@@ -124,7 +124,7 @@ export default function AuthForm({ mode }) {
               onChange={handleChange}
               className={inputStyle}
             />
-            {errors.city && <p className="mt-1 text-sm text-red-600">{errors.city}</p>}
+            {errors.city && <p className="mt-1 text-sm text-brand-600">{errors.city}</p>}
           </div>
           <div>
             <label className="font-medium">Blood group</label>
@@ -155,18 +155,18 @@ export default function AuthForm({ mode }) {
             className={inputStyle}
           />
           {errors.phone && (
-            <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
+            <p className="mt-1 text-sm text-brand-600">{errors.phone}</p>
           )}
         </div>
       )}
       {serverError && (
-        <p className="rounded-lg bg-red-50 p-3 text-red-700">{serverError}</p>
+        <p className="rounded-lg bg-brand-50 p-3 text-brand-700">{serverError}</p>
       )}
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-lg bg-red-600 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+        className="w-full rounded-lg bg-brand-600 py-3 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
       >
         {submitting ? "Please wait..." : isRegister ? "Create Account" : "Login"}
       </button>
@@ -175,7 +175,7 @@ export default function AuthForm({ mode }) {
         {isRegister ? "Already have an account? " : "New here? "}
         <Link
           href={isRegister ? "/login" : "/register"}
-          className="font-semibold text-red-600"
+          className="font-semibold text-brand-600"
         >
           {isRegister ? "Login" : "Create an account"}
         </Link>
