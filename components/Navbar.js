@@ -23,6 +23,7 @@ export default async function Navbar() {
           <Link href="/donors">Donors</Link>
           <Link href="/requests">Requests</Link>
           <Link href="/about">About</Link>
+                    <Link href="/contact">Contact</Link>
           <ThemeToggle />
           {session ? (
             <>
