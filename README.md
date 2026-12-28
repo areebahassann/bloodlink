@@ -109,5 +109,5 @@ screenshots/      Images used in this README
 
 ## Team
 
-- Areeba Hassan
-- Aiza Asif
+- Areeba Hassan(24-NTU-CS-FL-1248)
+- Aiza Asif(24-NTU-CS-FL-1245)
