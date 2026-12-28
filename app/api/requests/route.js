@@ -54,3 +54,33 @@ export async function POST(request) {
 
   return NextResponse.json(data, { status: 201 });
 }
+export async function PATCH(request, { params }) {
+  const { id } = await params;
+  const access = await checkAccess(id);
+  if (access.error) return access.error;
+
+  if (!access.isStaff) {
+    return NextResponse.json(
+      { error: "Only staff can change the status" },
+      { status: 403 }
+    );
+  }
+
+  const { status } = await request.json();
+  if (!["open", "verified", "fulfilled"].includes(status)) {
+    return NextResponse.json({ error: "Invalid status" }, { status: 400 });
+  }
+
+  const { data, error } = await supabaseAdmin
+    .from("blood_requests")
+    .update({ status })
+    .eq("id", id)
+    .select()
+    .single();
+
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+
+  return NextResponse.json(data);
+}
