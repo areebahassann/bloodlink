@@ -57,9 +57,9 @@ export default function AdminUserList({ initialUsers, currentUserId }) {
 
       {error && <p className="mb-4 rounded-lg bg-brand-50 p-3 text-brand-700">{error}</p>}
 
-      <div className="overflow-x-auto rounded-xl border bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-xl border bg-surface shadow-sm">
         <table className="w-full text-left text-sm">
-          <thead className="bg-gray-50 text-gray-600">
+          <thead className="bg-subtle text-muted">
             <tr>
               <th className="px-4 py-3">Name</th>
               <th className="px-4 py-3">Email</th>
@@ -75,7 +75,7 @@ export default function AdminUserList({ initialUsers, currentUserId }) {
               return (
                 <tr key={u.id} className="border-t">
                   <td className="px-4 py-3 font-semibold">
-                    {u.name} {isMe && <span className="text-xs text-gray-400">(you)</span>}
+                    {u.name} {isMe && <span className="text-xs text-muted">(you)</span>}
                   </td>
                   <td className="px-4 py-3">{u.email}</td>
                   <td className="px-4 py-3">{u.city || "-"}</td>
@@ -85,7 +85,7 @@ export default function AdminUserList({ initialUsers, currentUserId }) {
                       value={u.role}
                       disabled={isMe}
                       onChange={(e) => changeRole(u.id, e.target.value)}
-                      className="rounded border px-2 py-1 disabled:bg-gray-100"
+                      className="rounded border px-2 py-1 disabled:bg-subtle"
                     >
                       {roles.map((r) => (
                         <option key={r} value={r}>
@@ -110,7 +110,7 @@ export default function AdminUserList({ initialUsers, currentUserId }) {
           </tbody>
         </table>
         {shown.length === 0 && (
-          <p className="py-6 text-center text-gray-500">No users found.</p>
+          <p className="py-6 text-center text-muted">No users found.</p>
         )}
       </div>
     </div>

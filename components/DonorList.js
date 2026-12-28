@@ -40,7 +40,7 @@ export default function DonorList({ initialGroup }) {
   });
 
   if (loading) {
-    return <p className="py-8 text-center text-gray-500">Loading donors...</p>;
+    return <p className="py-8 text-center text-muted">Loading donors...</p>;
   }
 
   if (error) {
@@ -76,7 +76,7 @@ export default function DonorList({ initialGroup }) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="py-8 text-center text-gray-500">No donors found.</p>
+        <p className="py-8 text-center text-muted">No donors found.</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((donor) => (

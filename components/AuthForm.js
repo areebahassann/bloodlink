@@ -74,7 +74,7 @@ export default function AuthForm({ mode }) {
     "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-brand-600";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-white p-6 shadow">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-surface p-6 shadow">
       {isRegister && (
         <div>
           <label className="font-medium">Full name *</label>
@@ -171,7 +171,7 @@ export default function AuthForm({ mode }) {
         {submitting ? "Please wait..." : isRegister ? "Create Account" : "Login"}
       </button>
 
-      <p className="text-center text-sm text-gray-600">
+      <p className="text-center text-sm text-muted">
         {isRegister ? "Already have an account? " : "New here? "}
         <Link
           href={isRegister ? "/login" : "/register"}

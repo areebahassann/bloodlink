@@ -71,7 +71,7 @@ export default function RequestForm({ existing, canSetStatus }) {
     "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-brand-600";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-white p-6 shadow">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-surface p-6 shadow">
       <div>
         <label className="font-medium">Patient name *</label>
         <input

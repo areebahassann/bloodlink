@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import LogoutButton from "./LogoutButton";
+import ThemeToggle from "./ThemeToggle";
 
 const dashboardLinks = {
   admin: { href: "/admin", label: "Admin Panel" },
@@ -13,7 +14,7 @@ export default async function Navbar() {
   const dashboard = session ? dashboardLinks[session.role] : null;
 
   return (
-    <nav className="bg-brand-600 text-white">
+    <nav className="bg-brand-600 text-white dark:bg-brand-900">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link href="/" className="text-xl font-bold">
           BloodLink
@@ -22,6 +23,7 @@ export default async function Navbar() {
           <Link href="/donors">Donors</Link>
           <Link href="/requests">Requests</Link>
           <Link href="/about">About</Link>
+          <ThemeToggle />
           {session ? (
             <>
               {dashboard && <Link href={dashboard.href}>{dashboard.label}</Link>}
@@ -33,7 +35,7 @@ export default async function Navbar() {
               <Link href="/login">Login</Link>
               <Link
                 href="/register"
-                className="rounded bg-white px-3 py-1 font-semibold text-brand-600"
+                className="rounded bg-white px-3 py-1 font-semibold text-brand-900"
               >
                 Register
               </Link>

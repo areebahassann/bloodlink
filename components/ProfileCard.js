@@ -58,11 +58,11 @@ export default function ProfileCard({ profile }) {
     "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-brand-600";
 
   return (
-    <div className="rounded-xl bg-white p-6 shadow">
+    <div className="rounded-xl bg-surface p-6 shadow">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold">My Profile</h2>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             {form.is_available
               ? "You are visible as an available donor."
               : "You are marked as not available."}

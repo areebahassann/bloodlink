@@ -19,11 +19,11 @@ export default function RequestCard({ request, user, onDeleted }) {
   }
 
   return (
-    <div className="rounded-xl border bg-white p-5 shadow-sm">
+    <div className="rounded-xl border bg-surface p-5 shadow-sm">
       <div className="flex items-start justify-between">
         <div>
           <h3 className="text-lg font-semibold">{request.patient_name}</h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             {request.hospital}, {request.city}
           </p>
         </div>
@@ -41,7 +41,7 @@ export default function RequestCard({ request, user, onDeleted }) {
         )}
       </div>
 
-      <div className="mt-3 flex items-center justify-between text-xs text-gray-400">
+      <div className="mt-3 flex items-center justify-between text-xs text-muted">
         <span>
           Posted on {new Date(request.created_at).toLocaleDateString("en-GB")}
         </span>

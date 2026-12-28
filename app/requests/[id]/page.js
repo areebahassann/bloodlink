@@ -23,7 +23,7 @@ export default async function RequestDetailPage({ params }) {
         subtitle={`Blood request in ${request.city}`}
       />
       <div className="mx-auto max-w-2xl px-4 py-8">
-        <div className="rounded-xl bg-white p-6 shadow">
+        <div className="rounded-xl bg-surface p-6 shadow">
           <div className="flex items-center justify-between">
             <span className="rounded-lg bg-brand-600 px-4 py-2 text-2xl font-bold text-white">
               {request.blood_group}
@@ -37,23 +37,23 @@ export default async function RequestDetailPage({ params }) {
 
           <dl className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-sm text-gray-500">Units needed</dt>
+              <dt className="text-sm text-muted">Units needed</dt>
               <dd className="font-semibold">{request.units}</dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500">Status</dt>
+              <dt className="text-sm text-muted">Status</dt>
               <dd className="font-semibold capitalize">{request.status}</dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500">Hospital</dt>
+              <dt className="text-sm text-muted">Hospital</dt>
               <dd className="font-semibold">{request.hospital || "Not given"}</dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500">City</dt>
+              <dt className="text-sm text-muted">City</dt>
               <dd className="font-semibold">{request.city}</dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500">Posted on</dt>
+              <dt className="text-sm text-muted">Posted on</dt>
               <dd className="font-semibold">
                 {new Date(request.created_at).toLocaleDateString("en-GB")}
               </dd>

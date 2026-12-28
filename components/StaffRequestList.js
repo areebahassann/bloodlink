@@ -35,7 +35,7 @@ export default function StaffRequestList({ initialRequests }) {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <p className="text-gray-600">{shown.length} request(s)</p>
+        <p className="text-muted">{shown.length} request(s)</p>
         <select
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
@@ -51,13 +51,13 @@ export default function StaffRequestList({ initialRequests }) {
       {error && <p className="mb-4 rounded-lg bg-brand-50 p-3 text-brand-700">{error}</p>}
 
       {shown.length === 0 ? (
-        <p className="py-8 text-center text-gray-500">No requests found.</p>
+        <p className="py-8 text-center text-muted">No requests found.</p>
       ) : (
         <div className="space-y-3">
           {shown.map((r) => (
             <div
               key={r.id}
-              className="flex flex-col gap-3 rounded-xl border bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-xl border bg-surface p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
             >
               <div>
                 <div className="flex items-center gap-2">
@@ -71,7 +71,7 @@ export default function StaffRequestList({ initialRequests }) {
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-muted">
                   {r.hospital}, {r.city} · {r.units} unit(s)
                 </p>
                 <span
@@ -86,7 +86,7 @@ export default function StaffRequestList({ initialRequests }) {
               <div className="flex flex-wrap gap-2 text-sm">
                 <Link
                   href={`/requests/${r.id}`}
-                  className="rounded border px-3 py-1 font-semibold hover:bg-gray-50"
+                  className="rounded border px-3 py-1 font-semibold hover:bg-subtle"
                 >
                   View
                 </Link>

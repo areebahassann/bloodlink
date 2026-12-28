@@ -11,14 +11,14 @@ const steps = [
 
 export default function Home() {
   return (
-    <div className="bg-white text-gray-900">
+    <div className="bg-surface text-foreground">
       {/* Hero */}
-      <section className="bg-gradient-to-b from-brand-50 to-white py-20">
+      <section className="bg-gradient-to-b from-brand-50 to-background py-20">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <h1 className="text-4xl font-extrabold md:text-6xl">
             Find a blood donor <span className="text-brand-600">in minutes</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">
             BloodLink connects people who need blood with donors near them.
             No more searching in WhatsApp groups.
           </p>
@@ -53,12 +53,12 @@ export default function Home() {
           <h2 className="mb-8 text-center text-3xl font-bold">How it works</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {steps.map((step, index) => (
-              <div key={step.title} className="rounded-xl bg-white p-6 shadow">
+              <div key={step.title} className="rounded-xl bg-surface p-6 shadow">
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 font-bold text-white">
                   {index + 1}
                 </div>
                 <h3 className="text-xl font-semibold">{step.title}</h3>
-                <p className="mt-2 text-gray-600">{step.text}</p>
+                <p className="mt-2 text-muted">{step.text}</p>
               </div>
             ))}
           </div>

@@ -11,7 +11,7 @@ export default function MyRequests({ initialRequests, user }) {
   }
 
   if (requests.length === 0) {
-    return <p className="py-6 text-gray-500">You have not posted any requests yet.</p>;
+    return <p className="py-6 text-muted">You have not posted any requests yet.</p>;
   }
 
   return (
