@@ -16,7 +16,7 @@ export default function Home() {
       <section className="bg-gradient-to-b from-brand-50 to-background py-20">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <h1 className="text-4xl font-extrabold md:text-6xl">
-            Find a blood donor <span className="text-brand-600">in minutes</span>
+            Find a blood donor <span className="text-brand-text">in minutes</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">
             BloodLink connects people who need blood with donors near them.
@@ -31,7 +31,7 @@ export default function Home() {
             </Link>
             <Link
               href="/requests"
-              className="rounded-lg border border-brand-600 px-6 py-3 font-semibold text-brand-600 hover:bg-brand-50"
+              className="rounded-lg border border-brand-text px-6 py-3 font-semibold text-brand-text hover:bg-brand-50"
             >
               Request Blood
             </Link>
@@ -73,7 +73,7 @@ export default function Home() {
             <Link
               key={group}
               href={`/donors?group=${encodeURIComponent(group)}`}
-              className="rounded-xl border-2 border-brand-200 py-6 text-center text-2xl font-bold text-brand-600 hover:bg-brand-600 hover:text-white"
+              className="rounded-xl border-2 border-brand-200 py-6 text-center text-2xl font-bold text-brand-text hover:bg-brand-600 hover:text-white"
             >
               {group}
             </Link>
@@ -87,7 +87,7 @@ export default function Home() {
         <p className="mt-2">Become a donor today. It takes less than a minute.</p>
         <Link
           href="/register"
-className="mt-6 inline-block rounded-lg bg-accent px-6 py-3 font-semibold text-brand-900 hover:brightness-110"        >
+className="btn-gold mt-6 inline-block rounded-lg px-6 py-3 font-semibold">
           Register as a Donor
         </Link>
       </section>

@@ -39,7 +39,7 @@ export default function StaffRequestList({ initialRequests }) {
         <select
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          className="rounded-lg border px-4 py-2 outline-none focus:border-brand-600"
+          className="rounded-lg border px-4 py-2 outline-none focus:border-brand-text"
         >
           <option value="">All statuses</option>
           <option value="open">Open</option>
@@ -48,7 +48,7 @@ export default function StaffRequestList({ initialRequests }) {
         </select>
       </div>
 
-      {error && <p className="mb-4 rounded-lg bg-brand-50 p-3 text-brand-700">{error}</p>}
+      {error && <p className="mb-4 rounded-lg bg-brand-50 p-3 text-brand-text">{error}</p>}
 
       {shown.length === 0 ? (
         <p className="py-8 text-center text-muted">No requests found.</p>
@@ -66,7 +66,7 @@ export default function StaffRequestList({ initialRequests }) {
                   </span>
                   <h3 className="font-semibold">{r.patient_name}</h3>
                   {r.urgency === "urgent" && (
-                    <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700">
+                    <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-text">
                       Urgent
                     </span>
                   )}
@@ -109,7 +109,7 @@ export default function StaffRequestList({ initialRequests }) {
                 {r.status === "fulfilled" && (
                   <button
                     onClick={() => changeStatus(r.id, "open")}
-                    className="rounded border border-brand-600 px-3 py-1 font-semibold text-brand-600 hover:bg-brand-50"
+                    className="rounded border border-brand-text px-3 py-1 font-semibold text-brand-text hover:bg-brand-50"
                   >
                     Reopen
                   </button>

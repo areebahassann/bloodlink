@@ -45,7 +45,7 @@ export default function DonorList({ initialGroup }) {
 
   if (error) {
     return (
-      <p className="rounded-lg bg-brand-50 p-4 text-center text-brand-700">
+      <p className="rounded-lg bg-brand-50 p-4 text-center text-brand-text">
         Something went wrong: {error}
       </p>
     );
@@ -59,12 +59,12 @@ export default function DonorList({ initialGroup }) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by city or name"
-          className="flex-1 rounded-lg border px-4 py-2 outline-none focus:border-brand-600"
+          className="flex-1 rounded-lg border px-4 py-2 outline-none focus:border-brand-text"
         />
         <select
           value={group}
           onChange={(e) => setGroup(e.target.value)}
-          className="rounded-lg border px-4 py-2 outline-none focus:border-brand-600"
+          className="rounded-lg border px-4 py-2 outline-none focus:border-brand-text"
         >
           <option value="">All blood groups</option>
           {bloodGroups.map((g) => (

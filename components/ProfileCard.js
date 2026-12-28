@@ -55,7 +55,7 @@ export default function ProfileCard({ profile }) {
   }
 
   const inputStyle =
-    "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-brand-600";
+    "mt-1 w-full rounded-lg border px-4 py-2 outline-none focus:border-brand-text";
 
   return (
     <div className="rounded-xl bg-surface p-6 shadow">
@@ -121,7 +121,7 @@ export default function ProfileCard({ profile }) {
           />
         </div>
 
-        {error && <p className="rounded-lg bg-brand-50 p-3 text-brand-700">{error}</p>}
+        {error && <p className="rounded-lg bg-brand-50 p-3 text-brand-text">{error}</p>}
         {message && <p className="text-sm font-semibold text-green-700">{message}</p>}
 
         <button

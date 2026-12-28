@@ -51,13 +51,13 @@ export default function AvatarUpload({ initialUrl, name }) {
           className="h-24 w-24 rounded-full object-cover"
         />
       ) : (
-        <div className="flex h-24 w-24 items-center justify-center rounded-full bg-brand-100 text-3xl font-bold text-brand-600">
+        <div className="flex h-24 w-24 items-center justify-center rounded-full bg-brand-100 text-3xl font-bold text-brand-text">
           {name.charAt(0).toUpperCase()}
         </div>
       )}
 
       <div>
-        <label className="cursor-pointer rounded-lg border border-brand-600 px-4 py-2 text-sm font-semibold text-brand-600 hover:bg-brand-50">
+        <label className="cursor-pointer rounded-lg border border-brand-text px-4 py-2 text-sm font-semibold text-brand-text hover:bg-brand-50">
           {uploading ? "Uploading..." : url ? "Change photo" : "Upload photo"}
           <input
             type="file"
@@ -68,7 +68,7 @@ export default function AvatarUpload({ initialUrl, name }) {
           />
         </label>
         <p className="mt-2 text-xs text-muted">JPG, PNG or WEBP, max 2 MB</p>
-        {error && <p className="mt-1 text-sm text-brand-600">{error}</p>}
+        {error && <p className="mt-1 text-sm text-brand-text">{error}</p>}
       </div>
     </div>
   );

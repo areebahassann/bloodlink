@@ -15,7 +15,7 @@ export default function DonorCard({ donor, loggedIn }) {
               className="h-14 w-14 rounded-full object-cover"
             />
           ) : (
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-xl font-bold text-brand-600">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-xl font-bold text-brand-text">
               {donor.name.charAt(0).toUpperCase()}
             </div>
           )}
@@ -43,13 +43,13 @@ export default function DonorCard({ donor, loggedIn }) {
 
       <div className="mt-4 border-t pt-3 text-sm">
         {!loggedIn ? (
-          <Link href="/login" className="font-semibold text-brand-600 hover:underline">
+          <Link href="/login" className="font-semibold text-brand-text hover:underline">
             Login to see contact
           </Link>
         ) : donor.phone ? (
           <a
             href={`tel:${donor.phone}`}
-            className="font-semibold text-brand-600 hover:underline"
+            className="font-semibold text-brand-text hover:underline"
           >
             Call: {donor.phone}
           </a>

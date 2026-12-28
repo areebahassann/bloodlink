@@ -79,7 +79,7 @@ export default function AboutPage() {
           <div className="grid gap-4 md:grid-cols-3">
             {roles.map((role) => (
               <div key={role.title} className="rounded-xl border bg-surface p-5 shadow-sm">
-                <h3 className="text-lg font-semibold text-brand-600">{role.title}</h3>
+                <h3 className="text-lg font-semibold text-brand-text">{role.title}</h3>
                 <p className="mt-2 text-sm text-muted">{role.text}</p>
               </div>
             ))}
@@ -91,8 +91,7 @@ export default function AboutPage() {
           <p className="mt-2">We would love to hear from you.</p>
           <Link
             href="/contact"
-            className="mt-5 inline-block rounded-lg bg-accent px-6 py-3 font-semibold text-brand-900 hover:brightness-110"
-          >
+className="btn-gold mt-5 inline-block rounded-lg px-6 py-3 font-semibold"          >
             Contact us
           </Link>
         </section>

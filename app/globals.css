@@ -23,9 +23,10 @@
   --color-brand-50: #2a1218;
   --color-brand-100: #3a1a22;
   --color-brand-200: #5a2a36;
-  --color-brand-600: #d0405f;
-  --color-brand-700: #e0607a;
-  --color-brand-900: #2b0610;
+  --color-brand-600: #9b1c3a;
+  --color-brand-700: #b32447;
+  --color-brand-900: #3d0b18;
+  --color-brand-text: #f2879f;
   --color-cream: #140a0d;
 }
 
@@ -46,6 +47,7 @@
   --color-brand-600: #800020;
   --color-brand-700: #66001a;
   --color-brand-900: #3a0010;
+  --color-brand-text: #800020;
   --color-cream: #fdf8f4;
   --color-accent: #d4a437;
 }
@@ -64,4 +66,49 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Shiny gold button */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f7e08a 0%, #d4a437 35%, #b8860b 60%, #f3d36b 100%);
+  color: #3a0010;
+  box-shadow: 0 4px 14px rgba(212, 164, 55, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(212, 164, 55, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: skewX(-20deg);
+  animation: gold-shine 3s infinite;
+}
+
+@keyframes gold-shine {
+  0% {
+    left: -75%;
+  }
+  60%,
+  100% {
+    left: 130%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold::after {
+    animation: none;
+  }
 }

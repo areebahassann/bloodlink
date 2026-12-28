@@ -35,7 +35,7 @@ export default function RequestCard({ request, user, onDeleted }) {
       <div className="mt-4 flex items-center justify-between text-sm">
         <span>{request.units} unit(s) needed</span>
         {isUrgent && (
-          <span className="rounded-full bg-brand-100 px-3 py-1 font-semibold text-brand-700">
+          <span className="rounded-full bg-brand-100 px-3 py-1 font-semibold text-brand-text">
             Urgent
           </span>
         )}
@@ -50,7 +50,7 @@ export default function RequestCard({ request, user, onDeleted }) {
 
       <Link
         href={`/requests/${request.id}`}
-        className="mt-3 inline-block text-sm font-semibold text-brand-600 hover:underline"
+        className="mt-3 inline-block text-sm font-semibold text-brand-text hover:underline"
       >
         View details →
       </Link>
@@ -59,7 +59,7 @@ export default function RequestCard({ request, user, onDeleted }) {
         <div className="mt-4 flex gap-2 border-t pt-3 text-sm">
           <Link
             href={`/requests/${request.id}/edit`}
-            className="rounded border border-brand-600 px-3 py-1 font-semibold text-brand-600 hover:bg-brand-50"
+            className="rounded border border-brand-text px-3 py-1 font-semibold text-brand-text hover:bg-brand-50"
           >
             Edit
           </Link>

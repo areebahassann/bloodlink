@@ -29,7 +29,7 @@ export default async function RequestDetailPage({ params }) {
               {request.blood_group}
             </span>
             {isUrgent && (
-              <span className="rounded-full bg-brand-100 px-3 py-1 font-semibold text-brand-700">
+              <span className="rounded-full bg-brand-100 px-3 py-1 font-semibold text-brand-text">
                 Urgent
               </span>
             )}
@@ -63,7 +63,7 @@ export default async function RequestDetailPage({ params }) {
 
         <Link
           href="/requests"
-          className="mt-6 inline-block font-semibold text-brand-600 hover:underline"
+          className="mt-6 inline-block font-semibold text-brand-text hover:underline"
         >
           ← Back to requests
         </Link>

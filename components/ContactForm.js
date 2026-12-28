@@ -53,16 +53,16 @@ export default function ContactForm() {
   }
 
   const inputStyle =
-    "mt-1 w-full rounded-lg border bg-surface px-4 py-2 outline-none focus:border-brand-600";
+    "mt-1 w-full rounded-lg border bg-surface px-4 py-2 outline-none focus:border-brand-text";
 
   if (sent) {
     return (
       <div className="rounded-xl bg-surface p-8 text-center shadow">
-        <h2 className="text-xl font-bold text-brand-600">Thank you!</h2>
+        <h2 className="text-xl font-bold text-brand-text">Thank you!</h2>
         <p className="mt-2 text-muted">Your message has been sent. We will get back to you soon.</p>
         <button
           onClick={() => setSent(false)}
-          className="mt-4 font-semibold text-brand-600 hover:underline"
+          className="mt-4 font-semibold text-brand-text hover:underline"
         >
           Send another message
         </button>
@@ -80,7 +80,7 @@ export default function ContactForm() {
           onChange={handleChange}
           className={inputStyle}
         />
-        {errors.name && <p className="mt-1 text-sm text-brand-600">{errors.name}</p>}
+        {errors.name && <p className="mt-1 text-sm text-brand-text">{errors.name}</p>}
       </div>
 
       <div>
@@ -92,7 +92,7 @@ export default function ContactForm() {
           onChange={handleChange}
           className={inputStyle}
         />
-        {errors.email && <p className="mt-1 text-sm text-brand-600">{errors.email}</p>}
+        {errors.email && <p className="mt-1 text-sm text-brand-text">{errors.email}</p>}
       </div>
 
       <div>
@@ -105,12 +105,12 @@ export default function ContactForm() {
           className={inputStyle}
         />
         {errors.message && (
-          <p className="mt-1 text-sm text-brand-600">{errors.message}</p>
+          <p className="mt-1 text-sm text-brand-text">{errors.message}</p>
         )}
       </div>
 
       {serverError && (
-        <p className="rounded-lg bg-brand-50 p-3 text-brand-700">{serverError}</p>
+        <p className="rounded-lg bg-brand-50 p-3 text-brand-text">{serverError}</p>
       )}
 
       <button
