@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
+import AvatarUpload from "./AvatarUpload";
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
 export default function ProfileCard({ profile }) {
@@ -59,6 +59,7 @@ export default function ProfileCard({ profile }) {
 
   return (
     <div className="rounded-xl bg-surface p-6 shadow">
+            <AvatarUpload initialUrl={profile.avatar_url} name={profile.name} />
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold">My Profile</h2>

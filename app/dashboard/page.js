@@ -10,8 +10,7 @@ export default async function DashboardPage() {
 
   const { data: profile } = await supabaseAdmin
     .from("users")
-    .select("name, city, blood_group, phone, is_available")
-    .eq("id", session.id)
+    .select("name, city, blood_group, phone, is_available, avatar_url")    .eq("id", session.id)
     .single();
 
   const { data: requests } = await supabaseAdmin

@@ -1,12 +1,28 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function DonorCard({ donor, loggedIn }) {
   return (
     <div className="rounded-xl border bg-surface p-5 shadow-sm">
-      <div className="flex items-start justify-between">
-        <div>
-          <h3 className="text-lg font-semibold">{donor.name}</h3>
-          <p className="text-sm text-muted">{donor.city}</p>
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          {donor.avatar_url ? (
+            <Image
+              src={donor.avatar_url}
+              alt={donor.name}
+              width={56}
+              height={56}
+              className="h-14 w-14 rounded-full object-cover"
+            />
+          ) : (
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-xl font-bold text-brand-600">
+              {donor.name.charAt(0).toUpperCase()}
+            </div>
+          )}
+          <div>
+            <h3 className="text-lg font-semibold">{donor.name}</h3>
+            <p className="text-sm text-muted">{donor.city}</p>
+          </div>
         </div>
         <span className="rounded-lg bg-brand-600 px-3 py-1 text-lg font-bold text-white">
           {donor.blood_group}
@@ -31,7 +47,10 @@ export default function DonorCard({ donor, loggedIn }) {
             Login to see contact
           </Link>
         ) : donor.phone ? (
-          <a href={`tel:${donor.phone}`} className="font-semibold text-brand-600 hover:underline">
+          <a
+            href={`tel:${donor.phone}`}
+            className="font-semibold text-brand-600 hover:underline"
+          >
             Call: {donor.phone}
           </a>
         ) : (
