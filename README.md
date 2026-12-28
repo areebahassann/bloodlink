@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BloodLink
 
-## Getting Started
+BloodLink is a blood donor finder web app. People who need blood can post a request and find available donors by blood group and city, hospital staff can verify requests, and an admin manages the whole site. It replaces the slow search through WhatsApp groups with one simple place.
 
-First, run the development server:
+## Live Demo
+
+https://bloodlink-tawny.vercel.app
+
+## Screenshots
+
+| Home | Requests |
+|---|---|
+| ![Home](screenshots/home.png) | ![Requests](screenshots/requests.png) |
+
+| Donors | Admin Panel |
+|---|---|
+| ![Donors](screenshots/donors.png) | ![Admin](screenshots/admin.png) |
+
+## Features
+
+- Three roles with different pages and actions: **User**, **Worker** (hospital staff) and **Admin**
+- Register and login with hashed passwords and cookie based sessions
+- Full CRUD on blood requests (create, read, update, delete) with owner and role checks on the server
+- Search and filter requests and donors by city and blood group
+- Donor profile with availability on/off and profile photo upload
+- Phone numbers of donors are visible only to logged in users
+- Hospital staff can verify requests and mark them fulfilled
+- Admin panel with site statistics, user list, role change and user delete
+- About and Contact pages, and a contact form that saves messages in the database
+- Loading and error messages for every data fetch
+- Responsive layout (mobile and desktop) and dark mode
+
+## Tech Stack
+
+- **Frontend:** HTML, Tailwind CSS, JavaScript (React)
+- **Framework:** Next.js (App Router)
+- **Database:** Supabase (PostgreSQL)
+- **File storage:** Supabase Storage (profile photos)
+- **Auth:** bcryptjs for password hashing, jose for JWT sessions
+- **Hosting:** Vercel
+- **Version control:** Git and GitHub
+
+## User Roles
+
+| Role | What they can do |
+|---|---|
+| User | Register as a donor, update profile and availability, post, edit and delete own requests |
+| Worker | See all requests, verify them, mark them fulfilled or reopen them, edit or delete any request |
+| Admin | Everything a worker can do, plus manage users and roles and view site stats |
+
+## Run the Project on Your Computer
+
+1. Clone the repository and install packages
+
+```bash
+git clone https://github.com/areebahassann/bloodlink.git
+cd bloodlink
+npm install
+```
+
+2. Create a free project on [Supabase](https://supabase.com)
+
+3. Open the SQL Editor in Supabase and run the file `database/schema.sql`
+
+4. In Supabase go to Storage and create a **public** bucket named `avatars`
+
+5. Create a file named `.env.local` in the project root and add these variables with your own values
+
+```
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+JWT_SECRET=
+```
+
+6. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+7. Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+To make your first admin, register a normal account and then change its `role` to `admin` in the Supabase Table Editor (users table), then log in again.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
 
-## Learn More
+| Name | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public (publishable) key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase secret key, used only on the server |
+| `JWT_SECRET` | Random secret used to sign login sessions |
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  api/            Route handlers (auth, requests, donors, profile, admin, contact)
+  requests/       Requests list, detail page (/requests/[id]) and forms
+  donors/         Donors list
+  about/ contact/ Information pages
+  admin/ worker/ dashboard/    Role based pages
+components/       Reusable components (Navbar, Footer, cards, forms, lists)
+lib/              Database clients and auth helpers
+database/         SQL schema
+screenshots/      Images used in this README
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Team
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Areeba Hassan
+- Aiza Asif
